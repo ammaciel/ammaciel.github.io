@@ -2,7 +2,7 @@
 
 Página pessoal e acadêmica de **Adeline Marinho Maciel**, Professora Adjunta na Universidade Federal Rural do Semi-Árido (UFERSA, Campus Caraúbas) e Doutora em Computação Aplicada pelo INPE.
 
-🔗 **Site publicado:** https://ammaciel.github.io
+🔗 **Site publicado:** https://ammaciel.github.io/
 
 ## Estrutura
 
