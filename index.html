@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adeline Maciel</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="claude:search" content="Página pessoal acadêmica com menu lateral fixo, foto e links de contato, e seções de formação, pesquisa, projetos, publicações recentes, ensino, orientações e links para jogos de raciocínio lógico. Visual acadêmico, com menu lateral azul-noite que pode ser recolhido e botão de modo escuro, em fundo azul muito claro, com topo azul-noite e destaques em azul e ciano. Semelhante a um site de professora universitária no GitHub Pages.">
+<meta name="description" content="Adeline Marinho Maciel — Professora Adjunta na UFERSA (Campus Caraúbas), Doutora em Computação Aplicada (INPE). Geoprocessamento, análise espaço-temporal e dados de Observação da Terra.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+  --bg:#f5fbff;      /* fundo (mais clara da paleta) */
+  --side:#ffffff;
+  --card:#ffffff;
+  --ink:#0b1026;     /* azul-noite */
+  --mut:#4a5470;
+  --line:#d9e5f0;
+  --teal:#0b5fff;    /* azul principal: links e destaques de texto */
+  --cyan:#0b5fff;
+  --acc:#00c2ff;     /* ciano: filetes e bordas */
+  --tint:#e4f9ff;    /* fundo suave a partir de #a7f3ff */
+  --chip:#a7f3ff;
+  --band:#0b1026;
+  --foot:#e9f4fc;
+  /* menu lateral (azul-noite, igual ao topo) */
+  --sbg:#0b1026; --sink:#eef4ff; --smut:#a9b6d3; --sline:rgba(167,243,255,.14);
+}
+:root[data-theme]{color-scheme:light}
+/* modo escuro, ligado pelo botão */
+:root[data-mode=dark]{color-scheme:dark;
+  --bg:#070b1a; --card:#0f1630; --ink:#e8eefc; --mut:#a3afcb; --line:#1f2a4a;
+  --teal:#6ea8ff; --cyan:#6ea8ff; --tint:#10214a; --chip:#0e3a52; --foot:#0b1026;
+  --sbg:#0b1026;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.15;font-weight:700}
+h1,h2,.me b,.card h3,.edu b{font-family:"Source Serif 4",Georgia,serif}
+a{color:var(--cyan)}
+p{margin:0 0 12px}
+
+/* Layout com menu lateral */
+.shell{display:grid;grid-template-columns:290px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;overflow:auto;background:var(--sbg);color:var(--sink);border-right:1px solid var(--sline);padding:32px 24px 24px;display:flex;flex-direction:column}
+.me{display:block;text-decoration:none;color:#fff}
+.av{width:116px;height:116px;border-radius:50%;margin-bottom:16px;display:grid;place-items:center;background:linear-gradient(135deg,#0b5fff,#00c2ff);color:#fff;font-weight:800;font-size:38px;border:4px solid var(--sbg);box-shadow:0 0 0 2px var(--acc);overflow:hidden;position:relative}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.me b{display:block;font-size:21px;line-height:1.2}
+.role{font-size:14px;color:var(--smut);margin:6px 0 20px}
+.side nav{display:flex;flex-direction:column;border-top:1px solid var(--sline)}
+.side nav a{text-decoration:none;color:var(--sink);padding:10px 10px;border-bottom:1px solid var(--sline);font-size:15.5px;font-weight:500;border-left:3px solid transparent}
+.side nav a:hover{color:#fff;background:rgba(0,194,255,.10)}
+.side nav a.on{color:#a7f3ff;font-weight:700;border-left-color:var(--acc);background:rgba(0,194,255,.12)}
+.ct{margin-top:22px;font-size:14px;color:var(--smut);line-height:1.7}
+.ct a{color:#a7f3ff;font-weight:600;text-decoration:none}
+.ct a:hover{text-decoration:underline}
+.links{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.links a{display:inline-flex;align-items:center;min-height:34px;padding:0 11px;border:1px solid var(--sline);border-radius:8px;background:rgba(255,255,255,.04);font-size:13.5px}
+.links a:hover{border-color:var(--acc);text-decoration:none}
+#navBtn{display:none;font:inherit;font-weight:600;font-size:15px;color:#fff;background:transparent;border:1.5px solid var(--sline);border-radius:8px;padding:0 14px;min-height:44px;cursor:pointer;align-items:center;gap:8px}
+#navBtn:focus-visible,.side nav a:focus-visible,.ib:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.tools{display:flex;gap:8px;justify-content:flex-end;margin:-14px -8px 6px 0}
+.ib{width:40px;height:40px;display:inline-grid;place-items:center;border-radius:8px;border:1px solid var(--sline);background:transparent;color:var(--sink);cursor:pointer;padding:0}
+.ib:hover{border-color:var(--acc);color:#fff}
+.ib svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ib .sun,[data-mode=dark] .ib .moon{display:none}[data-mode=dark] .ib .sun{display:block}
+/* menu recolhido */
+.shell{transition:grid-template-columns .2s}
+.shell.mini{grid-template-columns:76px minmax(0,1fr)}
+.mini .side{padding:20px 12px;align-items:center}
+.mini .me b,.mini .role,.mini .drawer{display:none}
+.mini .tools{flex-direction:column;margin:0 0 14px;order:2}
+.mini .av{width:48px;height:48px;font-size:16px;border-width:2px;margin:0}
+.mini #colBtn svg{transform:rotate(180deg)}
+
+.content{padding:0 clamp(20px,4.5vw,72px) 0}
+.content>*{max-width:1000px}
+
+/* Topo */
+.hero{position:relative;margin:0 calc(-1 * clamp(20px,4.5vw,72px));max-width:none;background:linear-gradient(90deg,#0b1026 0%,rgba(11,16,38,.88) 34%,rgba(11,16,38,.25) 62%,rgba(11,16,38,0) 85%),url(hero.jpg) 60% 45%/cover no-repeat,var(--band);color:#fff;padding:clamp(36px,6vw,68px) clamp(20px,4.5vw,72px);border-bottom:4px solid var(--acc);}
+.hero .kick{color:#a7f3ff;font-weight:600;font-size:15px;margin:0 0 10px}
+.hero .cap{position:absolute;right:16px;bottom:10px;font-size:13px;color:rgba(255,255,255,.8);text-shadow:0 1px 3px #000}
+.hero h1{font-size:clamp(34px,4.4vw,48px);line-height:1.08;font-weight:700}
+.hero p.in{color:rgba(255,255,255,.92);font-size:17.5px;max-width:32em;text-shadow:0 1px 6px rgba(11,16,38,.8);margin:16px 0 0}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:6px;font-weight:700;text-decoration:none;font-size:15px;border:1.5px solid rgba(255,255,255,.6);color:#fff}
+.btn.pri{background:#0b5fff;border-color:#0b5fff}
+.btn:hover{border-color:#00c2ff}.btn.pri:hover{background:#2a74ff}
+.facts{margin:0;background:rgba(255,255,255,.06);border:1px solid rgba(167,243,255,.25);border-radius:10px;padding:6px 20px}
+.facts div{padding:12px 0;border-bottom:1px solid rgba(167,243,255,.18)}
+.facts div:last-child{border-bottom:0}
+.facts dt{font-size:13.5px;color:#a7f3ff;font-weight:600}
+.facts dd{margin:2px 0 0;font-size:15.5px;color:#fff}
+
+/* Seções */
+section{padding:56px 0 8px}
+h2{font-size:clamp(26px,2.8vw,32px);margin-bottom:20px;padding-bottom:8px;border-bottom:3px solid var(--acc);display:inline-block}
+.lead{font-size:17.5px;max-width:44em}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 1px 2px rgba(11,16,38,.04);padding:20px 22px}
+.card h3{font-size:18px}
+.card p{color:var(--mut);font-size:15px;margin:8px 0 0}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--ink);background:var(--chip);border-radius:20px;padding:2px 10px;margin-bottom:10px}
+.meta{font-size:14px;color:var(--mut);margin-top:4px}
+.fund{font-size:13.5px;color:var(--cyan);font-weight:600;margin-top:12px}
+
+/* Formação */
+.edu{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.edu div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 18px;padding:14px 0;border-bottom:1px solid var(--line)}
+.edu .y{font-weight:700;color:var(--teal)}
+.edu b{display:block;font-size:16.5px}
+.edu span{color:var(--mut);font-size:15px}
+
+/* Publicações */
+.pubs{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);counter-reset:p}
+.pubs li{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:4px 16px;padding:15px 0;border-bottom:1px solid var(--line)}
+.pubs .y{font-weight:800;color:var(--cyan);font-size:17px}
+.pubs .t{font-weight:600;font-size:16px;line-height:1.4}
+.pubs .a{color:var(--mut);font-size:14.5px;margin-top:4px}
+.pubs .a b{color:var(--ink);font-weight:700}
+h3.pg{margin:28px 0 10px}
+.pubs+h3.pg{margin-top:36px}
+.pubs .v{font-size:14.5px;font-style:italic;color:var(--mut)}
+.pubs .v a{font-style:normal;font-weight:600;color:var(--teal);margin-left:6px;text-decoration:none}
+.pubs .v a:hover{text-decoration:underline}
+.more{display:inline-flex;margin-top:18px;font-weight:700;color:var(--teal);text-decoration:none}
+.more:hover{text-decoration:underline}
+
+/* Ensino */
+ul.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+ul.list li{padding-left:16px;border-left:3px solid var(--line);font-size:15px;color:var(--mut)}
+ul.list li b{display:block;color:var(--ink);font-size:16px}
+ul.list li:hover{border-left-color:var(--acc)}
+h3.sub{font-size:17px;margin:0 0 14px;color:var(--teal)}
+
+
+/* LogicQuest */
+.lq{margin-top:36px;padding-top:28px;border-top:1px solid var(--line)}
+a.game{text-decoration:none;color:var(--ink);display:flex;flex-direction:column}
+a.game:hover{border-color:var(--acc)}
+a.game .go{margin-top:auto;padding-top:12px;font-weight:700;color:var(--teal);font-size:14.5px}
+.btns2{display:flex;flex-wrap:wrap;gap:8px 28px}
+.card .lk{display:inline-flex;margin-top:12px;font-weight:700;color:var(--teal);text-decoration:none;font-size:14.5px}
+.card .lk:hover{text-decoration:underline}
+.projs .card{display:flex;flex-direction:column}.projs .card .lk{margin-top:auto;padding-top:12px}.projs .card h3{font-size:17px}.projs .card .tag{align-self:flex-start}
+/* Orientações */
+.og{margin:0 0 26px}
+.og h3{font-size:17px;color:var(--teal);margin:0 0 4px;font-family:"Source Sans 3",system-ui,sans-serif}
+.ori{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.og .ori:first-of-type{border-top:1px solid var(--line)}
+.ori .t{font-weight:600;font-size:16px;line-height:1.4}
+.ori .m{color:var(--mut);font-size:14.5px;margin-top:3px}
+.ori .m b{color:var(--ink)}
+.ori a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1.5px solid var(--line);border-radius:6px;background:var(--card);color:var(--teal);font-weight:700;font-size:14.5px;text-decoration:none;white-space:nowrap}
+.ori a:hover{border-color:var(--acc)}
+.ori .soon{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1.5px dashed var(--line);border-radius:6px;color:var(--mut);font-weight:600;font-size:14.5px;white-space:nowrap}
+@media(max-width:560px){.ori{grid-template-columns:1fr}.ori a,.ori .soon{justify-self:start}}
+/* Rodapé */
+footer{margin:64px calc(-1 * clamp(20px,4.5vw,72px)) 0;max-width:none!important;background:var(--foot);border-top:1px solid var(--line);padding:40px clamp(20px,4.5vw,72px) 32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px}
+footer h3{font-size:16px;margin-bottom:8px}
+footer p{color:var(--mut);font-size:14.5px;line-height:1.7}
+footer .fine{grid-column:1/-1;border-top:1px solid var(--line);padding-top:16px;font-size:13.5px;color:var(--mut);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+
+@media(max-width:900px){
+  .shell{grid-template-columns:1fr}
+  .shell.mini{grid-template-columns:1fr}
+  .side{position:sticky;top:0;z-index:10;height:auto;max-height:100vh;padding:10px 16px;border-right:0;border-bottom:1px solid var(--sline)}
+  .tools{display:none;order:3;justify-content:flex-start;margin:6px 0 4px}
+  .side.open .tools{display:flex}
+  #colBtn{display:none}
+  .mini .side{padding:10px 16px;align-items:stretch}
+  .mini .tools{flex-direction:row;margin:6px 0 4px}
+  .mini .me b{display:block}
+  .top1{display:flex;align-items:center;gap:12px}
+  .me{display:flex;align-items:center;gap:12px;margin-right:auto}
+  .av{width:44px;height:44px;margin:0;font-size:16px;border-width:2px}
+  .me b{font-size:17px}
+  .role{display:none}
+  #navBtn{display:inline-flex}
+  .drawer{display:none}
+  .side.open .drawer{display:block;padding:12px 0 6px}
+  html{scroll-padding-top:76px}
+  .hero{grid-template-columns:1fr;background:linear-gradient(180deg,rgba(11,16,38,.85),rgba(11,16,38,.6)),url(hero.jpg) 55% center/cover no-repeat,var(--band);padding-bottom:44px}
+}
+@media(max-width:560px){.edu div{grid-template-columns:1fr}.pubs li{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<aside class="side" id="side">
+  <div class="tools">
+    <button class="ib" id="modeBtn" type="button" aria-label="Alternar modo claro/escuro" title="Modo claro/escuro"><svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    <button class="ib" id="colBtn" type="button" aria-label="Recolher menu" aria-expanded="true" title="Recolher/expandir menu"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+  </div>
+  <div class="top1">
+    <a class="me" href="#inicio">
+      <span class="av" aria-hidden="true">AM<img src="foto.jpg" alt="" onerror="this.remove()"></span>
+      <b>Adeline Marinho Maciel</b>
+    </a>
+    <button id="navBtn" aria-expanded="false" aria-controls="drawer">Menu ☰</button>
+  </div>
+  <div class="role">Professora Adjunta · UFERSA Caraúbas<br>Doutora em Computação Aplicada (INPE)</div>
+  <div class="drawer" id="drawer">
+    <nav id="nav">
+      <a href="#sobre">Sobre</a>
+      <a href="#formacao">Formação</a>
+      <a href="#pesquisa">Pesquisa</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#publicacoes">Publicações</a>
+      <a href="#ensino">Ensino e LogicQuest</a>
+      <a href="#orientacoes">Orientações</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <div class="ct">
+      Depto. de Ciência e Tecnologia<br>UFERSA, Campus Caraúbas — RN<br>
+      <a href="mailto:adeline.maciel@ufersa.edu.br">adeline.maciel@ufersa.edu.br</a>
+      <div class="links">
+        <a href="https://sigaa.ufersa.edu.br/sigaa/public/docente/portal.jsf?siape=3353614" target="_blank" rel="noopener">SIGAA</a>
+        <a href="http://lattes.cnpq.br/9198589807862587" target="_blank" rel="noopener">Lattes</a>
+        <a href="https://orcid.org/0000-0002-1467-6488" target="_blank" rel="noopener">ORCID</a>
+        <a href="https://scholar.google.com.br/citations?hl=pt-BR&user=ieStaYQAAAAJ" target="_blank" rel="noopener">Scholar</a>
+        <a href="https://github.com/ammaciel" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<div class="content">
+<main>
+
+  <header class="hero" id="inicio">
+    <div>
+      <h1>Adeline Marinho Maciel</h1>
+      <p class="in">Professora Adjunta na UFERSA, Campus Caraúbas, e doutora em Computação Aplicada pelo INPE. Atua com geoprocessamento, análise espaço-temporal e dados de Observação da Terra.</p>
+      <div class="btns">
+        <a class="btn pri" href="#publicacoes">Publicações recentes</a>
+        <a class="btn" href="http://lattes.cnpq.br/9198589807862587" target="_blank" rel="noopener">Currículo Lattes ↗</a>
+      </div>
+    </div>
+    <span class="cap">Litoral Norte de SP · inverno 2025 · Copernicus Sentinel-2, processado no Google Earth Engine</span>
+  </header>
+
+  <section id="sobre">
+    <h2>Sobre</h2>
+    <p class="lead">Adeline Marinho Maciel é doutora em Computação Aplicada e foi pesquisadora bolsista no Instituto Nacional de Pesquisas Espaciais (INPE), atuando com sensoriamento remoto e com pesquisa e desenvolvimento de aplicações geográficas. Participou de projetos como o <a href="http://terrabrasilis.dpi.inpe.br/" target="_blank" rel="noopener">TerraBrasilis</a> e o Programa de Monitoramento da Floresta Amazônica Brasileira por Satélite (PRODES).</p>
+    <p class="lead">Sua principal linha de pesquisa é a representação de dados espaço-temporais e o gerenciamento de grandes volumes de dados de Observação da Terra. Atualmente é Professora Adjunta no Departamento de Ciência e Tecnologia da Universidade Federal Rural do Semi-Árido (UFERSA).</p>
+  </section>
+
+  <section id="formacao">
+    <h2>Formação</h2>
+    <div class="edu">
+      <div><span class="y">2013 — 2017</span><p style="margin:0"><b>Doutorado em Computação Aplicada · INPE</b><span>Tese “Spatiotemporal Interval Logic for Reasoning About Land Use Change Dynamics”. Orientação de Lúbia Vinhas e coorientação de Gilberto Câmara. Bolsista CAPES.</span></p></div>
+      <div><span class="y">2010 — 2012</span><p style="margin:0"><b>Mestrado em Ciência da Computação · UERN/UFERSA</b><span>Dissertação “Mineração de Grafos em Dados Espaciais de Desmatamento”. Orientação de Marcelino Pereira dos Santos Silva. Bolsista CAPES.</span></p></div>
+      <div><span class="y">2006 — 2010</span><p style="margin:0"><b>Graduação em Ciência da Computação · UERN</b><span>TCC “Mineração de subestruturas frequentes usando os algoritmos gSpan e Subdue com uma análise da necessidade do uso de ontologias”. Orientação de Marcelino Pereira dos Santos Silva.</span></p></div>
+    </div>
+  </section>
+
+  <section id="pesquisa">
+    <h2>Pesquisa</h2>
+    <div class="grid4" id="lines"></div>
+  </section>
+
+  <section id="projetos">
+    <h2>Projetos</h2>
+    <div class="grid4 projs" id="projs"></div>
+  </section>
+
+  <section id="publicacoes">
+    <h2>Publicações recentes</h2>
+    <p class="lead" style="color:var(--mut)">Os 15 trabalhos mais recentes. A lista completa está no Lattes e no Google Scholar.</p>
+    <h3 class="sub pg">Artigos em periódicos</h3>
+    <ol class="pubs" id="pubsJ"></ol>
+    <h3 class="sub pg">Trabalhos em eventos</h3>
+    <ol class="pubs" id="pubsE"></ol>
+    <a class="more" href="https://scholar.google.com.br/citations?hl=pt-BR&user=ieStaYQAAAAJ" target="_blank" rel="noopener">Ver todas no Google Scholar →</a>
+  </section>
+
+  <section id="ensino">
+    <h2>Ensino</h2>
+    <ul class="list">
+      <li><b>Algoritmo e Programação I</b>UFERSA, Campus Caraúbas · 2023 — atual · <a href="#logicquest">jogos LogicQuest ↓</a></li>
+      <li><b>Projeto de Nivelamento em Algoritmo e Programação</b>Reforço em lógica de programação para reduzir reprovação e evasão · 2025 — 2026</li>
+      <li><b>Projeto de Monitoria — Algoritmo e Programação I</b>Coordenação de monitores para apoio prático aos estudantes · 2024 — atual</li>
+    </ul>
+    <div id="logicquest" class="lq">
+      <h3 class="sub">LogicQuest · jogos de raciocínio lógico</h3>
+      <p class="lead" style="font-size:16px">Jogos interativos desenvolvidos por ela para a disciplina de Algoritmo e Programação I, usados em sala para treinar resolução de problemas antes da programação. Funcionam direto no navegador, em português e inglês.</p>
+      <div class="grid4" id="games"></div>
+      <div class="btns2">
+        <a class="more" href="https://ammaciel.github.io/logicquest/" target="_blank" rel="noopener">Abrir o menu de jogos →</a>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="orientacoes">
+    <h2>Orientações</h2>
+    <div id="oris"></div>
+  </section>
+
+</main>
+
+<footer id="contato">
+  <div>
+    <h3>Contato</h3>
+    <p>Universidade Federal Rural do Semi-Árido — UFERSA<br>Campus Caraúbas, Bloco Professores I, Sala 12<br>RN 233, Sítio Esperança II — 59780-000, Caraúbas, RN<br>Tel.: (84) 3317-8505, ramal 3355<br>E-mail: <a href="mailto:adeline.maciel@ufersa.edu.br">adeline.maciel@ufersa.edu.br</a></p>
+  </div>
+  <div>
+    <h3>Perfis acadêmicos</h3>
+    <p>
+      <a href="http://lattes.cnpq.br/9198589807862587" target="_blank" rel="noopener">Currículo Lattes</a> ·
+      <a href="https://orcid.org/0000-0002-1467-6488" target="_blank" rel="noopener">ORCID</a> ·
+      <a href="https://scholar.google.com.br/citations?hl=pt-BR&user=ieStaYQAAAAJ" target="_blank" rel="noopener">Google Scholar</a><br>
+      <a href="https://www.researchgate.net/profile/Adeline-Maciel" target="_blank" rel="noopener">ResearchGate</a> ·
+      <a href="https://www.linkedin.com/in/adelinemarinhomaciel/" target="_blank" rel="noopener">LinkedIn</a> ·
+      <a href="https://github.com/ammaciel" target="_blank" rel="noopener">GitHub</a> ·
+      <a href="https://sigaa.ufersa.edu.br/sigaa/public/docente/portal.jsf?siape=3353614" target="_blank" rel="noopener">SIGAA</a> ·
+      <a href="http://dgp.cnpq.br/dgp/espelhorh/9198589807862587" target="_blank" rel="noopener">Diretório de Grupos CNPq</a>
+    </p>
+  </div>
+  <div class="fine"><span>© <span id="yr">2026</span> Adeline Marinho Maciel</span><span>Atualizado a partir do ORCID e do Currículo Lattes · dezembro de 2026</span></div>
+</footer>
+</div>
+</div>
+
+<script>
+{
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  const lines = [
+    ['Geoprocessamento','Processamento e análise de dados geoespaciais para monitoramento ambiental e territorial.'],
+    ['Sistemas de Informação Geográfica','Infraestruturas de dados espaciais, plugins QGIS e serviços OGC.'],
+    ['Mineração de dados espaciais','Grafos, padrões frequentes e lógica para raciocinar sobre trajetórias de mudança.'],
+    ['Observação da Terra','Séries temporais de imagens, cubos de dados e pipelines em Python, R e PostGIS.']
+  ];
+  document.getElementById('lines').innerHTML = lines.map(([t,d]) =>
+    `<div class="card"><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('');
+
+  const projs = [
+    {tag:'Saúde e clima', t:'HARMONIZE', u:'https://www.harmonize-tools.org/', y:'2022 — atual', d:'Harmonização de dados ambientais, socioeconômicos e de saúde em hotspots de mudança climática na América Latina e Caribe, incluindo a Amazônia.', f:'Financiamento: Wellcome Trust'},
+    {tag:'Cubo de dados', t:'EODCtHRS · Brazil Data Cube', u:'https://github.com/Harmonize-Brazil', y:'2022 — atual', d:'Earth Observation Data Cube tuned for Health Response Systems: integração e padronização de dados climáticos em cubos de dados geoespaciais.', f:'Componente do projeto HARMONIZE'},
+    {tag:'Desmatamento', t:'TerraBrasilis', u:'https://terrabrasilis.dpi.inpe.br/sobre/', y:'2019 — 2022', d:'Infraestrutura para disseminar os dados de desmatamento do PRODES/INPE, com plugin QGIS para acesso direto aos dados.', f:'INPE'},
+    {tag:'Big Earth Data', t:'e-Sensing', u:'https://bv.fapesp.br/pt/auxilios/89598/e-sensing-analise-de-grandes-volumes-de-dados-de-observacao-da-terra-para-informacao-de-mudancas-de-/?q=2014/08398-6', y:'2015 — 2018', d:'Análise de grandes volumes de dados de Observação da Terra para mapear mudanças de uso e cobertura do solo.', f:'Financiamento: FAPESP'}
+  ];
+  document.getElementById('projs').innerHTML = projs.map(p =>
+    `<div class="card"><span class="tag">${esc(p.tag)}</span><h3>${esc(p.t)}</h3><div class="meta">${esc(p.y)}</div><p>${esc(p.d)}</p><div class="fund">${esc(p.f)}</div><a class="lk" href="${esc(p.u)}" target="_blank" rel="noopener">Acessar o projeto ↗</a></div>`).join('');
+
+  // 15 publicações mais recentes (fonte: ORCID/OpenAlex e anais; conferir com o Lattes)
+  const pubs = [
+    {y:2026, t:'Projeto de nivelamento em algoritmo e programação: um relato de experiência', a:'Câmara, A. V. B.; Pereira, C. A. P.; Monteiro, O. V.; Maciel, A. M.', v:'Anais do Congresso Brasileiro Interdisciplinar em Ciência e Tecnologia (COBICET)', doi:'10.29327/27640582.1652210'},
+    {y:2026, t:'Desenvolvimento de um sistema web para pequenas empresas do setor solar utilizando Google Sheets como banco de dados', a:'Oliveira, D. S.; Maciel, A. M.', v:'Anais do Congresso Brasileiro Interdisciplinar em Ciência e Tecnologia (COBICET)', doi:'10.29327/27640582.1553500'},
+    {y:2025, t:'Análise temporal de índices espectrais com dados Sentinel-2 para monitoramento de uso e cobertura da terra em Caraúbas-RN', a:'Pereira, C. A. P.; Maciel, A. M.', v:'Anais do Congresso Brasileiro Interdisciplinar em Ciência e Tecnologia (COBICET)', doi:'10.29327/27640582.1198164'},
+    {y:2025, t:'Estudo e análise dos dados de temperatura da estação meteorológica da UFERSA usando Python', a:'Oliveira, J. E. F.; Pereira, C. A. P.; Maciel, A. M.', v:'Anais do XXI Simpósio Brasileiro de Sensoriamento Remoto (SBSR)', url:'https://proceedings.science/p/197589?lang=pt-br'},
+    {y:2025, t:'Potential of Brazil Data Cube’s products in the production and analysis of health surveillance alert systems oriented by vegetation indices in Brazil', a:'Nunes, Y. D. M.; Maciel, A. M.; Rodrigues, M. L.; da Luz, L. B.; Dal’Asta, A. P.; et al.', v:'Anais do XXI Simpósio Brasileiro de Sensoriamento Remoto (SBSR)', url:'https://proceedings.science/p/197407?lang=en'},
+    {y:2023, t:'The HARMONIZE Project and the EODCtHRS architecture: an Earth Observation Data Cube tuned for Health Response Systems', a:'Maciel, A. M.; Rodrigues, M. L.; Nunes, Y. D. M.; da Luz, L. B.; Dal’Asta, A. P.; et al.', v:'Proceedings of the XXIV Brazilian Symposium on Geoinformatics (GEOINFO)', url:'https://data.inpe.br/bdc/wp-content/uploads/sites/4/2025/05/The-HARMONIZE-Project-and-the-EODCtHRS-Architecture-An-Earth-Observation-Data-Cube-tuned-for-Health-Response-Systems-1.pdf'},
+    {y:2023, t:'Introdução de ferramentas de big data e inteligência artificial na seleção e pré-processamento de imagens orbitais no projeto PRODES', a:'Pinto, J. F. S. K. C.; Cunha, I. P.; de Souza, J. J.; de Barros, L. S.; Gonçalves, G. C.; Bento, B. M. P.; Maciel, A. M.; et al.', v:'Anais do XX Simpósio Brasileiro de Sensoriamento Remoto (SBSR)', url:'https://proceedings.science/p/164544?lang=pt-br'},
+    {y:2023, t:'PRODES monitoring expansion into non-forest vegetation areas in the Brazilian Amazon: first mapping outputs in twenty-one municipalities in the State of Mato Grosso', a:'Messias, C. G.; Almeida, C. A.; Maurano, L. E.; Silva, D. E.; Soler, L. S.; Adami, M.; et al. (incl. Maciel, A. M.)', v:'Anais do XX Simpósio Brasileiro de Sensoriamento Remoto (SBSR)', url:'https://proceedings.science/p/164534?lang=pt-br'},
+    {y:2023, t:'TerraBrasilis Data Source: a QGIS plugin for disseminating deforestation data from Brazil', a:'Maciel, A. M.; Vinhas, L.; Maurano, L. E. P.; Almeida, C. A.; Carvalho, A. F. A.', v:'XX Simpósio Brasileiro de Sensoriamento Remoto (SBSR)', url:'https://proceedings.science/proceedings/sbsr-2023/paper/164606'},
+    {y:2020, t:'Identifying land use change trajectories in Brazil’s agricultural frontier', a:'Maciel, A. M.; Picoli, M. C. A.; Vinhas, L.; Câmara, G.', v:'Land, 9(12), 506', doi:'10.3390/land9120506'},
+    {y:2020, t:'Land use and cover maps for Mato Grosso State in Brazil from 2001 to 2017', a:'Simões, R.; Picoli, M. C. A.; Câmara, G.; Maciel, A.; Santos, L.; et al.', v:'Scientific Data, 7, 34', doi:'10.1038/s41597-020-0371-4'},
+    {y:2020, t:'Impacts of public and private sector policies on soybean and pasture expansion in Mato Grosso, Brazil, from 2001 to 2017', a:'Picoli, M. C. A.; Rorato, A.; Leitão, P.; Câmara, G.; Maciel, A.; Hostert, P.; Sanches, I.', v:'Land, 9(1), 20', doi:'10.3390/land9010020'},
+    {y:2019, t:'TerraBrasilis: a spatial data analytics infrastructure for large-scale thematic mapping', a:'Assis, L. F. G.; Ferreira, K. R.; Vinhas, L.; Maurano, L.; Almeida, C.; Maciel, A.; et al.', v:'ISPRS International Journal of Geo-Information, 8(11), 513', doi:'10.3390/ijgi8110513'},
+    {y:2018, t:'A spatiotemporal calculus for reasoning about land-use trajectories', a:'Maciel, A. M.; Câmara, G.; Vinhas, L.; Picoli, M. C. A.; Begotti, R. A.; Assis, L. F. G.', v:'International Journal of Geographical Information Science', doi:'10.1080/13658816.2018.1520235'},
+    {y:2018, t:'Big earth observation time series analysis for monitoring Brazilian agriculture', a:'Picoli, M. C. A.; Câmara, G.; Sanches, I.; Simões, R.; Carvalho, A.; Maciel, A.; et al.', v:'ISPRS Journal of Photogrammetry and Remote Sensing', doi:'10.1016/j.isprsjprs.2018.08.007'}
+  ];
+  // Trabalho em evento: título do veículo com Anais/Proceedings/Simpósio/Congresso/Symposium
+  const isEvento = p => /Anais|Proceedings|Simpósio|Symposium|Congresso|IGARSS/i.test(p.v);
+  const pubRow = p => {
+    const href = p.doi ? 'https://doi.org/' + p.doi : (p.url || '');
+    const lbl = p.doi ? 'DOI ↗' : 'Link ↗';
+    return `<li><span class="y">${p.y}</span><div><div class="t">${esc(p.t)}</div><div class="a">${esc(p.a).replace(/Maciel, A\.( M\.)?/g, m => `<b>${m}</b>`)}</div><div class="v">${esc(p.v)}${href ? `<a href="${esc(href)}" target="_blank" rel="noopener">${lbl}</a>` : ''}</div></div></li>`;
+  };
+  document.getElementById('pubsJ').innerHTML = pubs.filter(p => !isEvento(p)).map(pubRow).join('');
+  document.getElementById('pubsE').innerHTML = pubs.filter(isEvento).map(pubRow).join('');
+
+
+  const LQ = 'https://ammaciel.github.io/logicquest/';
+  const games = [
+    ['Travessia das Três Cargas','river-crossing','Travessia clássica com restrições de segurança entre os itens transportados.'],
+    ['Três Lobos e Três Ovelhas','three-wolves-sheep','Variante do problema dos missionários e canibais, com equilíbrio entre as margens.'],
+    ['Torre de Hanói','tower-hanoi','Mover os discos entre três pinos sem colocar um maior sobre um menor.'],
+    ['Galão de Água','water-jug','Medir 15 L a partir de um galão de 30 L usando vasilhas de 11 L e 7 L.']
+  ];
+  document.getElementById('games').innerHTML = games.map(([t,f,d]) =>
+    `<a class="card game" href="${LQ}${f}/" target="_blank" rel="noopener"><h3>${esc(t)}</h3><p>${esc(d)}</p><span class="go">Jogar ↗</span></a>`).join('');
+
+  // ---- Orientações ----
+  // Para cada trabalho: aluno, titulo, nivel (ex.: TCC, Iniciação científica, Monitoria),
+  // ano, situacao ('andamento' ou 'concluida') e link (GitHub ou repositório da biblioteca).
+  // Deixe link vazio ('') enquanto não houver repositório: o botão some (com breve:true aparece "Em breve").
+  const orientacoes = [
+    {aluno:'Luan Gabriel Alves de Melo', titulo:'RU Control: desenvolvimento de protótipo web para otimização da gestão e redução do desperdício no Restaurante Universitário da UFERSA Campus Caraúbas', nivel:'TCC · Ciência e Tecnologia', ano:2026, situacao:'andamento', link:'', breve:true},
+    {aluno:'Douglas Patrick Cardozo Freitas', titulo:'Carteira10: aplicativo Python para administração de carteiras de fundos de investimentos imobiliários', nivel:'TCC · Ciência e Tecnologia', ano:2025, situacao:'concluida', link:'https://repositorio.ufersa.edu.br/handle/prefix/13663'},
+    {aluno:'Dalvino Santos de Oliveira', titulo:'Análise e desenvolvimento de sistema web para pequenas empresas do setor solar: aplicação do Google Sheets como banco de dados', nivel:'TCC · Ciência e Tecnologia', ano:2025, situacao:'concluida', link:'https://repositorio.ufersa.edu.br/handle/prefix/14694'},
+    {aluno:'Ray Pereira Feitosa Leal', titulo:'Desenvolvimento de um sistema inteligente de monitoramento contínuo para detecção de piping em barragens de terra', nivel:'TCC · Engenharia Civil', ano:2025, situacao:'concluida', link:'https://repositorio.ufersa.edu.br/handle/prefix/14703'}
+  ];
+  const oriRow = o => `<div class="ori"><div><div class="t">${esc(o.titulo)}</div><div class="m"><b>${esc(o.aluno)}</b> · ${esc(o.nivel)} · ${esc(o.ano)}</div></div>${o.link ? `<a href="${esc(o.link)}" target="_blank" rel="noopener">${/github\.com/.test(o.link) ? 'GitHub' : 'Repositório'} ↗</a>` : (o.breve ? '<span class="soon">Em breve</span>' : '')}</div>`;
+  const oriGrp = (tit, st) => {
+    const l = orientacoes.filter(o => o.situacao === st).sort((a,b) => b.ano - a.ano);
+    return l.length ? `<div class="og"><h3>${tit}</h3>${l.map(oriRow).join('')}</div>` : '';
+  };
+  document.getElementById('oris').innerHTML = oriGrp('Em andamento','andamento') + oriGrp('Concluídas','concluida');
+
+  // Modo escuro e menu recolhido (lembrados neste navegador)
+  const root = document.documentElement, shell = document.querySelector('.shell');
+  const get = k => { try { return localStorage.getItem(k); } catch(e) { return null; } };
+  const put = (k,v) => { try { localStorage.setItem(k, v); } catch(e) {} };
+  if (get('modo') === 'dark') root.dataset.mode = 'dark';
+  if (get('menu') === 'mini') shell.classList.add('mini');
+  const colBtn = document.getElementById('colBtn');
+  const syncCol = () => { const m = shell.classList.contains('mini'); colBtn.setAttribute('aria-expanded', !m); colBtn.setAttribute('aria-label', m ? 'Expandir menu' : 'Recolher menu'); };
+  syncCol();
+  document.getElementById('modeBtn').addEventListener('click', () => {
+    const d = root.dataset.mode === 'dark';
+    if (d) delete root.dataset.mode; else root.dataset.mode = 'dark';
+    put('modo', d ? 'light' : 'dark');
+  });
+  colBtn.addEventListener('click', () => { put('menu', shell.classList.toggle('mini') ? 'mini' : 'full'); syncCol(); });
+
+  // Menu lateral: abrir no celular e destacar a seção atual
+  const side = document.getElementById('side'), btn = document.getElementById('navBtn');
+  btn.addEventListener('click', () => {
+    const open = side.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+  });
+  const links = [...document.querySelectorAll('#nav a')];
+  links.forEach(a => a.addEventListener('click', () => { side.classList.remove('open'); btn.setAttribute('aria-expanded', false); }));
+  const secs = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const spy = new IntersectionObserver(es => es.forEach(en => {
+    if (en.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id));
+  }), {rootMargin:'-35% 0px -60% 0px'});
+  secs.forEach(s => spy.observe(s));
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+}
+</script>
+</body>
+</html>
